@@ -17,4 +17,7 @@ export class MessagesService {
   async findAll(limit = 100) {
     return this.msgModel.find().sort({ createdAt: 1 }).limit(limit).exec();
   }
+  async deleteMessage() {
+    return this.msgModel.deleteMany({}).exec();
+  }
 }

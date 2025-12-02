@@ -1,4 +1,4 @@
-import { Controller, Get, Query } from '@nestjs/common';
+import { Controller, Delete, Get, Query } from '@nestjs/common';
 import { MessagesService } from './messages.service';
 
 @Controller('messages')
@@ -10,5 +10,9 @@ export class MessagesController {
   async getHistory(@Query('limit') limit?: string) {
     const l = limit ? parseInt(limit, 10) : 100;
     return this.messagesService.findAll(l);
+  }
+  @Delete()
+  async deleteAllMessages() {
+    return this.messagesService.deleteMessage();
   }
 }
