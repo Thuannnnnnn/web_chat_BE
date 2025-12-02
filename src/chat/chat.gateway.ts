@@ -28,7 +28,7 @@ interface OnlineUser {
   socketId: string;
 }
 
-@WebSocketGateway(80, {
+@WebSocketGateway({
   cors: {
     origin: '*',
     credentials: true,
